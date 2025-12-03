@@ -1,54 +1,20 @@
 
-import React, { useEffect, useRef } from 'react';
-import Lenis from '@studio-freight/lenis';
+import React from 'react';
 import Scene from './components/Scene';
 import Hero from './components/Hero';
 import About from './components/About';
 import Works from './components/Works';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
+import { useInertiaScroll } from './hooks/useInertiaScroll';
 
 const App: React.FC = () => {
-  const lenisRef = useRef<Lenis | null>(null);
-
-  // Initialize Smooth Scroll with standard responsive settings
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2, // Standard smooth scroll duration
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Standard easing
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1, // Standard sensitivity
-      touchMultiplier: 2,
-    });
-    lenisRef.current = lenis;
-
-    let animationFrameId: number;
-
-    function raf(time: number) {
-      lenis.raf(time);
-      animationFrameId = requestAnimationFrame(raf);
-    }
-
-    animationFrameId = requestAnimationFrame(raf);
-
-    // Ensure we start at the top
-    window.scrollTo(0, 0);
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, []);
-
+  // 慣性スクロールを適用
+  useInertiaScroll();
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
-    if (element && lenisRef.current) {
-      lenisRef.current.scrollTo(element);
-    } else if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+    if (element) {
+      element.scrollIntoView({ behavior: 'auto' });
     }
   };
 
@@ -61,10 +27,7 @@ const App: React.FC = () => {
       <header className="fixed top-0 left-0 w-full z-50 px-8 py-8 flex justify-between items-center pointer-events-none mix-blend-difference">
         <div 
             className="font-display font-bold text-2xl tracking-widest pointer-events-auto cursor-pointer" 
-            onClick={() => {
-                if(lenisRef.current) lenisRef.current.scrollTo(0);
-                else window.scrollTo({top: 0, behavior: 'smooth'});
-            }}
+            onClick={() => window.scrollTo({top: 0, behavior: 'auto'})}
         >
           LUMINA
         </div>

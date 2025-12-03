@@ -1,44 +1,19 @@
-import React, { useEffect } from 'react';
-import Lenis from '@studio-freight/lenis';
+import React from 'react';
 import Scene from './Scene';
 import Hero from './Hero';
 import About from './About';
 import Works from './Works';
 import Skills from './Skills';
 import Contact from './Contact';
+import { useInertiaScroll } from '../hooks/useInertiaScroll';
 
 const App: React.FC = () => {
-  // Initialize Smooth Scroll with "Heavy" feel
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 2.5, // Increased duration for "sluggish/heavy" feel
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Exponential easing
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 0.8, // Reduced multiplier to make it feel heavier
-      touchMultiplier: 2,
-    });
-
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-
-    // Make sure we start at the top
-    window.scrollTo(0, 0);
-
-    return () => {
-      lenis.destroy();
-    };
-  }, []);
-
+  // 慣性スクロールを適用
+  useInertiaScroll();
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: 'auto' });
     }
   };
 
@@ -49,7 +24,7 @@ const App: React.FC = () => {
 
       {/* Navigation Header */}
       <header className="fixed top-0 left-0 w-full z-50 px-8 py-8 flex justify-between items-center pointer-events-none mix-blend-difference">
-        <div className="font-display font-bold text-2xl tracking-widest pointer-events-auto cursor-pointer" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}>
+        <div className="font-display font-bold text-2xl tracking-widest pointer-events-auto cursor-pointer" onClick={() => window.scrollTo({top: 0, behavior: 'auto'})}>
           LUMINA
         </div>
         <nav className="hidden md:flex gap-10 text-xs font-bold tracking-widest pointer-events-auto">
